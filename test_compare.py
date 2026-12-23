@@ -19,6 +19,23 @@ class Checks(unittest.TestCase):
                 self.assertEqual(compare(a, a), [])
                 self.assertEqual(compare(b, b), [])
 
+    def test_france_bt6_must_differ_when_present(self):
+        _, rows = table(ROOT / "france/expected.csv")
+        self.assertEqual(set(rows), {"absent", "same-one", "same-two",
+                                    "different-one", "different-two"})
+        for key, row in rows.items():
+            with self.subTest(case=key):
+                tax = row["BT_6"]
+                same = bool(tax) and tax == row["BT_5"]
+                self.assertEqual(same, key in {"same-one", "same-two"})
+                self.assertEqual(row["check_currency_equality"], "yes" if same else "no")
+                # Counting alone misses the two-amount, same-currency case.
+                short = bool(tax) and int(row["vat_amounts"]) < 2
+                self.assertEqual(row["check_amount_count"], "yes" if short else "no")
+        self.assertEqual(rows["absent"]["BT_6"], "")
+        self.assertEqual(rows["same-one"]["vat_amounts"], "1")
+        self.assertEqual(rows["same-two"]["vat_amounts"], "2")
+
     def test_refresh(self):
         self.assertEqual(compare(ROOT / "shopify/expected.csv", ROOT / "shopify/refreshed.csv"),
                          [{"case_id": "020-15", "status": "unexpected"}])

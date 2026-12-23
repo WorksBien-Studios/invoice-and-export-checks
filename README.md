@@ -23,7 +23,7 @@ The first two commands deliberately exit with code 1. The first flags `020-12`, 
 | [Shopify → BigQuery](shopify/) | Equal totals hiding missing, additional or stale transactions after sync | 3 |
 | [KSeF FA(3) · Polska](ksef/) | Empty, zero and deposit-adjusted amounts after import | 3 |
 | [Expensify → QuickBooks Desktop](expensify/) | A repeated acknowledgement versus two destination IDs | 2 |
-| [UBL → CII / Factur-X · France](france/) | One currency, two VAT amounts and an ambiguous mapping | 1 |
+| [UBL → CII / Factur-X · France](france/) | A second VAT amount cannot fix identical invoice and VAT accounting currencies | 1 |
 | [Shopware ZUGFeRD · Deutschland](shopware/) | Article numbers before and after a product change | 2 |
 | [Vyúčtování dotace · Česko](grants/) | Split funding, two payments and attachment permissions | 3 |
 | [FatturaPA → Business Central · Italia](italy/) | Withholding defaults when two documents arrive in reverse order | 2 |

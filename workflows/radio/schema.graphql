@@ -1,0 +1,5 @@
+enum Order { LATEST SEQUENTIAL }
+input Episode { guid: String! published: String! seconds: Int played: Boolean! }
+input CheckInput { complete: Boolean! authorized: Boolean! starts: String! lockMinutes: Int! slotSeconds: Int! order: Order! episodes: [Episode!]! }
+type Result { outcome: String! findings: [String!]! choice: String remainingSeconds: Int }
+type Query { planSlot(input: CheckInput!): Result! status: String! }

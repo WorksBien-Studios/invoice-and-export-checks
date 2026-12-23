@@ -1,0 +1,4 @@
+input Photo { sha1: String! albums: [String!]! taken: String! motion: String! }
+input CheckInput { complete: Boolean! source: Photo! destination: Photo }
+type Result { outcome: String! findings: [String!]! missingAlbums: [String!]! extraAlbums: [String!]! }
+type Query { verifyPhoto(input: CheckInput!): Result! status: String! }

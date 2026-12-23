@@ -1,0 +1,4 @@
+layer,kind,id
+Parcels,vector,parcel_id
+Roads,vector,road_id
+Hills,raster,

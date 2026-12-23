@@ -1,0 +1,10 @@
+{
+  "outcome": "REVIEW",
+  "findings": [
+    "BASE_DIFFERENCE",
+    "VAT_DIFFERENCE"
+  ],
+  "baseDelta": "193750000",
+  "vatDelta": "38750000",
+  "collectedDelta": null
+}

@@ -1,0 +1,4 @@
+input Totals { base: String vat: String collected: String }
+input CheckInput { complete: Boolean! date: String! currency: String! rate: String! booked: Totals! reported: Totals! }
+type Result { outcome: String! findings: [String!]! baseDelta: String vatDelta: String collectedDelta: String }
+type Query { compareClose(input: CheckInput!): Result! status: String! }

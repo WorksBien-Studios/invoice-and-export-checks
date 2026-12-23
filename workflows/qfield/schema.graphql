@@ -1,0 +1,5 @@
+input Inventory { count: Int! idDigest: String! schemaDigest: String! }
+enum SourceState { LOCAL MISSING OUTSIDE REMOTE UNREADABLE COLLISION }
+input CheckInput { complete: Boolean! intended: Inventory! packed: Inventory state: SourceState! }
+type Result { outcome: String! findings: [String!]! countDelta: Int }
+type Query { checkLayer(input: CheckInput!): Result! status: String! }

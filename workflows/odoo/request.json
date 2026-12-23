@@ -1,0 +1,19 @@
+{
+  "query": "query Run($input: CheckInput!) { compareClose(input: $input) { outcome findings baseDelta vatDelta collectedDelta } }",
+  "variables": {
+    "input": {
+      "complete": true,
+      "date": "2026-12-16",
+      "currency": "EUR",
+      "rate": "20",
+      "booked": {
+        "base": "37500000",
+        "vat": "7500000"
+      },
+      "reported": {
+        "base": "231250000",
+        "vat": "46250000"
+      }
+    }
+  }
+}

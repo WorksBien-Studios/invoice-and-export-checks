@@ -48,6 +48,10 @@ The script compares text exactly, preserving leading zeros. Blank and zero diffe
 
 Keep identifiers, console output and file paths private. Use invented examples in public issues. Never attach customer invoices, exports, credentials or payment details.
 
+## More local workflow checks
+
+[Four worked examples](workflows/) cover QField offline inventories, Odoo Flow 10 register totals, Immich archive comparisons and podcast scheduling. The local inventory helper uses only Python’s standard library.
+
 ## Optional GraphQL examples
 
 The [API examples](api/) include public schemas, fictional requests and expected results. Read them offline for free. Running a live comparison uses a paid RapidAPI plan. The CSV script and fixtures work without a subscription.

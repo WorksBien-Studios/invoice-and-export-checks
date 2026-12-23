@@ -1,0 +1,25 @@
+{
+  "query": "query Run($input: CheckInput!) { verifyPhoto(input: $input) { outcome findings missingAlbums extraAlbums } }",
+  "variables": {
+    "input": {
+      "complete": true,
+      "source": {
+        "sha1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "albums": [
+          "Park",
+          "Family"
+        ],
+        "taken": "2026-12-16T17:00:00Z",
+        "motion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "destination": {
+        "sha1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "albums": [
+          "Family"
+        ],
+        "taken": "2026-12-16T17:00:00Z",
+        "motion": "-"
+      }
+    }
+  }
+}

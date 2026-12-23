@@ -1,0 +1,19 @@
+{
+  "query": "query Run($input: CheckInput!) { checkLayer(input: $input) { outcome findings countDelta } }",
+  "variables": {
+    "input": {
+      "complete": true,
+      "intended": {
+        "count": 2136,
+        "idDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "schemaDigest": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "packed": {
+        "count": 0,
+        "idDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "schemaDigest": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "state": "LOCAL"
+    }
+  }
+}

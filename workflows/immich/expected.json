@@ -1,0 +1,11 @@
+{
+  "outcome": "REVIEW",
+  "findings": [
+    "MISSING_ALBUM",
+    "MOTION_PAIR"
+  ],
+  "missingAlbums": [
+    "Park"
+  ],
+  "extraAlbums": []
+}

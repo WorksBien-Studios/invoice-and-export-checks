@@ -1,0 +1,3 @@
+feed,starts,minutes,lock_minutes,mode,authorized,fallback
+main,2026-12-23T10:00:00Z,30,15,latest,yes,Station archive
+main,2026-12-23T11:00:00Z,30,15,latest,yes,Station archive

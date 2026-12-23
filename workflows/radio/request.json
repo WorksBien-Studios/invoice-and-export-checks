@@ -1,0 +1,27 @@
+{
+  "query": "query Run($input: CheckInput!) { planSlot(input: $input) { outcome findings choice remainingSeconds } }",
+  "variables": {
+    "input": {
+      "complete": true,
+      "authorized": true,
+      "starts": "2026-12-23T10:00:00Z",
+      "lockMinutes": 15,
+      "slotSeconds": 1800,
+      "order": "LATEST",
+      "episodes": [
+        {
+          "guid": "A",
+          "published": "2026-12-23T08:00:00Z",
+          "seconds": 1200,
+          "played": true
+        },
+        {
+          "guid": "B",
+          "published": "2026-12-23T09:00:00Z",
+          "seconds": 1570,
+          "played": false
+        }
+      ]
+    }
+  }
+}

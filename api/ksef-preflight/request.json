@@ -1,0 +1,21 @@
+{
+  "query": "query Run($input: PaymentInput!) { checkPayment(input: $input) { outcome findings difference calculated } }",
+  "variables": {
+    "input": {
+      "complete": true,
+      "standardVAT": true,
+      "currency": "PLN",
+      "gross": "173946",
+      "charges": [
+        "7600"
+      ],
+      "chargeTotal": "7600",
+      "deductions": [],
+      "due": "181546",
+      "paymentCurrency": "PLN",
+      "proposed": "173946",
+      "priorPayment": false,
+      "discount": false
+    }
+  }
+}

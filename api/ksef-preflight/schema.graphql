@@ -1,0 +1,17 @@
+input PaymentInput {
+ complete: Boolean!
+ standardVAT: Boolean!
+ currency: String!
+ gross: String!
+ charges: [String!]!
+ chargeTotal: String
+ deductions: [String!]!
+ deductionTotal: String
+ due: String!
+ paymentCurrency: String!
+ proposed: String!
+ priorPayment: Boolean!
+ discount: Boolean!
+}
+type PaymentResult { outcome: String! findings: [String!]! difference: String calculated: String }
+type Query { checkPayment(input: PaymentInput!): PaymentResult! status: String! }

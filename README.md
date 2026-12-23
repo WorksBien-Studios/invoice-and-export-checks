@@ -48,6 +48,10 @@ The script compares text exactly, preserving leading zeros. Blank and zero diffe
 
 Keep identifiers, console output and file paths private. Use invented examples in public issues. Never attach customer invoices, exports, credentials or payment details.
 
+## Optional GraphQL examples
+
+The [API examples](api/) include public schemas, fictional requests and expected results. Read them offline for free. Running a live comparison uses a paid RapidAPI plan. The CSV script and fixtures work without a subscription.
+
 ## Related file reviews
 
 WorksBien Studios Inc. maintains these examples and the [hosted review tools](https://review.worksbienstudios.com/). The site has separate input templates for each workflow, a free summary and optional paid reports. The CSV reader here works independently. Hosted processing requires uploading files. Only use records you are authorized to share.

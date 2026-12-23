@@ -1,0 +1,14 @@
+input Tax { currency: String! amount: String! }
+input Breakdown { category: String! rate: String }
+input Terms {
+ currency: String!
+ taxCurrency: String
+ payable: String!
+ taxes: [Tax!]!
+ lines: [Int!]!
+ vat: [Breakdown!]!
+ exchange: String
+}
+input InvoicePair { complete: Boolean! ubl: Terms! cii: Terms! }
+type ConversionResult { outcome: String! findings: [String!]! ublBR53: String! ciiBR53: String! }
+type Query { compareInvoices(input: InvoicePair!): ConversionResult! status: String! }

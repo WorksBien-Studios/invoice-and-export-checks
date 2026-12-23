@@ -30,3 +30,7 @@ Expect exit code 1 and **1 differing cases**. The CSV rows are small, deliberate
 
 
 Use the linked site's own templates for its free preview. The two snapshots above are for the offline comparison.
+
+## API
+
+[Exemple GraphQL](../api/invoice-conversion/) · [GraphQL guide](../api/)

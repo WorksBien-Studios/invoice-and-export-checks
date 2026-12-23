@@ -1,0 +1,9 @@
+# UBL and CII invoice comparison
+
+[Example request](request.json) · [Expected data](expected.json) · [GraphQL schema](schema.graphql) · [Status request](status.json)
+
+The sample uses EUR twice and one VAT total. The selected EXTENDED-CTC-FR 1.4.0.04 BR-53 check changes from PASS to FAIL. Expect `BR53_CHANGED`. Omit the optional `taxCurrency` on both sides in this synthetic fixture to see a matching case.
+
+Match one source and converted invoice locally. Use signed integer strings in minor currency units (up to 18 digits), decimal strings for rates, and uppercase currency codes. Preserve shared temporary positive line numbers across both formats. Supply 1–500 lines, 1–10 tax totals and 1–100 VAT breakdown entries per side. This is a comparison of selected terms. Run full standards validation separately.
+
+[How to run the example](../) · [English guide](https://apis.worksbienstudios.com/invoice-conversion/) · [Exemple GraphQL](https://apis.worksbienstudios.com/invoice-conversion/fr/) · [RapidAPI plans](https://rapidapi.com/WorksBienStudiosInc/api/compare-ubl-and-cii-invoices/pricing)

@@ -1,0 +1,50 @@
+{
+  "query": "query Run($input: InvoicePair!) { compareInvoices(input: $input) { outcome findings ublBR53 ciiBR53 } }",
+  "variables": {
+    "input": {
+      "complete": true,
+      "ubl": {
+        "currency": "EUR",
+        "taxCurrency": "EUR",
+        "payable": "12000",
+        "taxes": [
+          {
+            "currency": "EUR",
+            "amount": "2000"
+          }
+        ],
+        "lines": [
+          1,
+          2
+        ],
+        "vat": [
+          {
+            "category": "S",
+            "rate": "20"
+          }
+        ]
+      },
+      "cii": {
+        "currency": "EUR",
+        "taxCurrency": "EUR",
+        "payable": "12000",
+        "taxes": [
+          {
+            "currency": "EUR",
+            "amount": "2000"
+          }
+        ],
+        "lines": [
+          1,
+          2
+        ],
+        "vat": [
+          {
+            "category": "S",
+            "rate": "20"
+          }
+        ]
+      }
+    }
+  }
+}

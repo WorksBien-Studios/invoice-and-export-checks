@@ -28,3 +28,7 @@ Expect exit code 1 and **3 differing cases**. The CSV rows are small, deliberate
 
 
 Use the linked site's own templates for its free preview. The two snapshots above are for the offline comparison.
+
+## API
+
+[Przykład GraphQL](../api/ksef-preflight/) · [GraphQL guide](../api/)

@@ -1,0 +1,6 @@
+case_id,cost_czk,claim_czk,payment_count,include_scan
+source-A,12000,14000,2,yes
+source-B,12000,10000,2,yes
+reversed,0,0,0,no
+internal,600,600,0,no
+no-scan-access,12000,7000,2,yes

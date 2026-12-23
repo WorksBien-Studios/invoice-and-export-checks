@@ -1,0 +1,6 @@
+case_id,BT_5,BT_6,vat_amounts,check_currency_equality,check_amount_count
+absent,EUR,,1,no,no
+same-one,EUR,EUR,1,yes,yes
+same-two,EUR,EUR,2,yes,no
+different-one,USD,EUR,1,no,yes
+different-two,USD,EUR,2,no,no

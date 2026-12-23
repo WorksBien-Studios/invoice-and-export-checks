@@ -1,0 +1,5 @@
+case_id,P_15,DoZaplaty,prior_payment
+no-field,1739.46,,no
+explicit-zero,1739.46,0.00,no
+deposit,1739.46,1815.46,no
+payment-recorded,1739.46,1815.46,yes

@@ -1,0 +1,124 @@
+{
+  "shopify": [
+    {
+      "case_id": "020-12",
+      "status": "missing"
+    },
+    {
+      "case_id": "020-13",
+      "status": "changed",
+      "columns": [
+        "status"
+      ]
+    },
+    {
+      "case_id": "020-15",
+      "status": "unexpected"
+    }
+  ],
+  "ksef": [
+    {
+      "case_id": "deposit",
+      "status": "changed",
+      "columns": [
+        "DoZaplaty"
+      ]
+    },
+    {
+      "case_id": "explicit-zero",
+      "status": "changed",
+      "columns": [
+        "DoZaplaty"
+      ]
+    },
+    {
+      "case_id": "no-field",
+      "status": "changed",
+      "columns": [
+        "DoZaplaty"
+      ]
+    }
+  ],
+  "expensify": [
+    {
+      "case_id": "missing-write",
+      "status": "changed",
+      "columns": [
+        "distinct_destination_ids"
+      ]
+    },
+    {
+      "case_id": "retry-new-id",
+      "status": "changed",
+      "columns": [
+        "distinct_destination_ids"
+      ]
+    }
+  ],
+  "france": [
+    {
+      "case_id": "same-two",
+      "status": "changed",
+      "columns": [
+        "check_currency_equality"
+      ]
+    }
+  ],
+  "shopware": [
+    {
+      "case_id": "deleted-product",
+      "status": "changed",
+      "columns": [
+        "xml_sku"
+      ]
+    },
+    {
+      "case_id": "early-order",
+      "status": "changed",
+      "columns": [
+        "xml_sku"
+      ]
+    }
+  ],
+  "grants": [
+    {
+      "case_id": "no-scan-access",
+      "status": "changed",
+      "columns": [
+        "include_scan"
+      ]
+    },
+    {
+      "case_id": "source-A",
+      "status": "changed",
+      "columns": [
+        "claim_czk"
+      ]
+    },
+    {
+      "case_id": "source-B",
+      "status": "changed",
+      "columns": [
+        "claim_czk"
+      ]
+    }
+  ],
+  "italy": [
+    {
+      "case_id": "AB-second-B",
+      "status": "changed",
+      "columns": [
+        "draft_withholding",
+        "warning"
+      ]
+    },
+    {
+      "case_id": "BA-first-B",
+      "status": "changed",
+      "columns": [
+        "draft_withholding",
+        "warning"
+      ]
+    }
+  ]
+}

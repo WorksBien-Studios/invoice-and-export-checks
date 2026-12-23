@@ -1,0 +1,5 @@
+case_id,supplier,xml_withholding,draft_withholding,warning
+AB-first-A,V1,20.00,20.00,no
+AB-second-B,V1,,,yes
+BA-first-B,V1,,,yes
+BA-second-A,V1,20.00,20.00,no

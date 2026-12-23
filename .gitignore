@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env*
+*.pem
+*.key
+*.xlsx
+*.pdf
+*.zip
+*.xml
+*.tsv
+*.csv
+!/*/expected.csv
+!/*/observed.csv
+!/shopify/refreshed.csv
+/private/
+/local/
+.DS_Store

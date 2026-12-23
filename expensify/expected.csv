@@ -1,0 +1,6 @@
+case_id,attempts,history_entries,distinct_destination_ids
+retry-same-id,2,1,1
+retry-new-id,2,1,1
+same-value-A,1,1,1
+same-value-B,1,1,1
+missing-write,2,1,1

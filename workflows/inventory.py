@@ -6,8 +6,10 @@ from pathlib import Path
 from contextlib import closing
 from xml.etree import ElementTree as ET
 
+class InventoryError(ValueError):
+    pass
 def require(b,msg):
-    if not b:raise ValueError(msg)
+    if not b:raise InventoryError(msg)
 def sha(rows):
     h=hashlib.sha256()
     for item in sorted(rows):
@@ -71,7 +73,9 @@ def maps(project,config):
                     elif kind=='raster' and len(parts)==1:
                         with file.open('rb') as raster:out=['',stream(raster,'sha256'),'']
                         state='ok'
-                    elif (file.suffix.lower()=='.gpkg' and len(parts)==2 and parts[1].startswith('layername=') and not v.findtext('subsetString')):
+                    elif (file.suffix.lower()=='.gpkg' and len(parts)>=2 and parts[1].startswith('layername=')
+                          and parts[2:] in ([],['option:QGIS_FORCE_WAL=ON'])
+                          and (v.findtext('provider') or 'ogr').strip()=='ogr' and not v.findtext('subsetString')):
                         try:
                             out=measure(file,parts[1][10:],identity)
                             state='ok'
@@ -125,13 +129,55 @@ def immich(assets,*albums):
     by_id={r['id']:digest(r) for r in rows}
     require(len(by_id)==len(rows),'Duplicate asset IDs.')
     membership={k:set() for k in by_id}
-    names=set()
+    def album_members(path):
+        # A directory holds one album header and its complete metadata-search pages.
+        path=Path(path)
+        if not path.is_dir():
+            header=read(path)
+            members=header.get('assets')
+            require(isinstance(members,list),'Use an album folder for current Immich exports.')
+        else:
+            header=read(path/'album.json')
+            require('assets' not in header and isinstance(header.get('id'),str) and header['id'].strip(),'Use one current album header.')
+            require('assetCount' in header,'Album count required.')
+            pages={p.name for p in path.iterdir() if p.suffix.lower()=='.json' and p.name!='album.json'}
+            require(pages and pages=={str(i)+'.json' for i in range(1,len(pages)+1)},'Number pages consecutively from 1.')
+            members=[];tokens=set();mode=None
+            for i in range(1,len(pages)+1):
+                page=read(path/(str(i)+'.json'))['assets']
+                items=page['items']
+                require(isinstance(items,list) and type(page.get('count')) is int and len(items)==page['count'],'Page count mismatch.')
+                require('nextPage' in page and 'nextCursor' in page,'Expected Immich search pagination fields.')
+                next_page,cursor=page['nextPage'],page['nextCursor']
+                if i==len(pages):
+                    require(next_page is None and cursor is None,'A later page is missing.')
+                else:
+                    require(items,'Empty intermediate page.')
+                    if next_page is not None:
+                        require(mode!='cursor' and next_page==str(i+1) and cursor is None,'Unexpected next page.')
+                        mode='number'
+                    else:
+                        require(mode!='number' and isinstance(cursor,str) and cursor.strip() and cursor not in tokens,'Missing or repeated cursor.')
+                        mode='cursor';tokens.add(cursor)
+                members.extend(items)
+        count=header.get('assetCount',len(members))
+        require(type(count) is int and count==len(members),'Incomplete album membership.')
+        return header,members
+    names=set();album_ids=set()
     for path in albums:
-        a=read(path);label=a['albumName']
-        require(label and label not in names,'Choose unique matching album labels.')
+        a,members=album_members(path);label=a['albumName']
+        require(isinstance(label,str) and label.strip() and label not in names,'Choose unique matching album labels.')
         names.add(label)
-        for item in a['assets']:
-            membership[item['id']].add(label)
+        if 'id' in a:
+            require(a['id'] not in album_ids,'Duplicate album.')
+            album_ids.add(a['id'])
+        seen=set()
+        for item in members:
+            identity=item['id']
+            require(identity in by_id and identity not in seen,'Unknown or repeated asset ID in album.')
+            if 'checksum' in item:require(digest(item)==by_id[identity],'Album and asset checksums disagree.')
+            seen.add(identity)
+            membership[identity].add(label)
     result=[]
     for r in rows:
         other=r.get('livePhotoVideoId');video=by_id.get(other,'?') if other else '-' if 'livePhotoVideoId' in r else '?'
@@ -155,6 +201,8 @@ if __name__=='__main__':
             for value in row:
                 if str(value)!='-':require(not str(value).lstrip().startswith(('=','+','-','@','＋','－','＝','＠')) and not re.search(r'[\x00-\x1f]',str(value)),'Replace unsafe spreadsheet labels with aliases.')
         csv.writer(sys.stdout).writerows(rows)
+    except InventoryError as ex:
+        sys.exit(str(ex))
     except Exception as ex:
         sys.exit('Could not prepare the inventory. Verify file formats and scope. '+type(ex).__name__)
 
